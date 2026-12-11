@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reviewer-facing concept demonstrator explaining controlled adaptation of persistent AI-agent memory.">
+<title>Controlled Continual Learning | Research Concept Demonstrator</title>
+<style>
+:root{--ink:#172033;--muted:#64708a;--line:#e5e9f1;--paper:#f6f8fc;--white:#fff;--violet:#6554d9;--violet2:#eeeaff;--teal:#087f78;--tealbg:#e7f7f4;--amber:#9a6500;--amberbg:#fff5dc;--red:#a63d48;--redbg:#fff0f1;--navy:#18243c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.58 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}.shell{max-width:1120px;margin:auto;padding:0 26px}.top{background:linear-gradient(125deg,#18243c,#30295e 65%,#5143a4);color:#fff;padding:34px 0 40px}.eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:750;color:#c9c4ff}.top h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.04em;max-width:790px;margin:12px 0}.top p{max-width:760px;color:#e0e2f2;font-size:16px}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #ffffff40;background:#ffffff12;border-radius:999px;padding:6px 11px;font-size:12px;color:#f4f2ff}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.navinner{display:flex;gap:6px;overflow:auto;padding-top:9px;padding-bottom:9px}.navinner a{text-decoration:none;white-space:nowrap;padding:8px 12px;border-radius:9px;font-size:13px;color:var(--muted)}.navinner a:hover{background:var(--violet2);color:var(--violet)}
+main{padding:28px 0 60px}.section{margin:0 0 24px;scroll-margin-top:76px}.section h2{font-size:22px;letter-spacing:-.025em;margin:0 0 8px}.lead{font-size:16px;color:#46516a;max-width:850px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 20px #17203308}.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:750}.card h3{font-size:17px;margin:6px 0}.muted{color:var(--muted)}.small{font-size:13px}.number{font-size:28px;font-weight:800;letter-spacing:-.04em;color:var(--violet)}.callout{padding:14px 16px;border-radius:12px;background:var(--violet2);color:#39316f;border:1px solid #ded8ff}.warning{background:var(--amberbg);color:#694900;border:1px solid #f0dfb5}.safe{background:var(--tealbg);color:#075e58;border:1px solid #c7ebe5}.danger{background:var(--redbg);color:#842d37;border:1px solid #f2d1d5}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.step{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;min-height:140px}.step .n{width:27px;height:27px;border-radius:8px;background:var(--violet2);color:var(--violet);display:grid;place-items:center;font-weight:800;font-size:13px}.step h3{font-size:14px;margin:10px 0 4px}.step p{font-size:12px;color:var(--muted);margin:0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.choice{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}.choice[aria-pressed=true]{background:var(--violet2);border-color:#c9c0ff;color:#4337a8;font-weight:700}.result{min-height:150px;border-radius:13px;padding:17px;background:#f8f9fc;border:1px solid var(--line)}.result h3{margin:0 0 7px}.result p{margin:6px 0}.tag{display:inline-block;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:750;margin-bottom:8px}.tag.good{background:var(--tealbg);color:var(--teal)}.tag.caution{background:var(--amberbg);color:var(--amber)}.tag.bad{background:var(--redbg);color:var(--red)}
+.compare{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.compare th,.compare td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}.compare th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.compare td:first-child{font-weight:700;width:22%}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}.metric strong{display:block;font-size:14px}.metric span{font-size:12px;color:var(--muted)}
+footer{background:#18243c;color:#dce1ef;padding:25px 0;font-size:12px}footer strong{color:#fff}
+@media(max-width:760px){.span4,.span6,.span8{grid-column:span 12}.steps{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}.shell{padding:0 17px}.top{padding:27px 0 32px}.compare{font-size:12px}.compare th,.compare td{padding:9px 7px}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="shell">
+  <div class="eyebrow">Research concept demonstrator · Reviewer edition</div>
+  <h1>Controlled Continual Learning for Safer AI Agents</h1>
+  <p>Exploring how an AI agent can use persistent memory to improve across interactions without allowing untrusted experience to silently change its future behaviour.</p>
+  <div class="meta"><span class="pill">Reviewer demonstrator v1.1</span><span class="pill">External-memory adaptation</span><span class="pill">12-month research proposal</span><span class="pill">Illustrative simulation only</span></div>
+ </div>
+</header>
+<nav><div class="shell navinner">
+ <a href="#challenge">Research challenge</a><a href="#lifecycle">Proposed lifecycle</a><a href="#scenario">Explore a scenario</a><a href="#evaluation">Evaluation design</a><a href="#evidence">Evidence boundary</a><a href="#plan">Research plan</a>
+</div></nav>
+<main class="shell">
+<section class="section" id="challenge">
+ <h2>The research challenge</h2>
+ <p class="lead">Persistent memory can help an agent retain useful context. It can also preserve misleading, manipulated or malicious information, allowing a harmful change to influence decisions in later sessions. The research asks whether a controlled update lifecycle can reduce that risk while retaining useful task performance.</p>
+ <div class="grid">
+  <article class="card span4"><div class="kicker">Why it matters</div><h3>Effects can persist</h3><p class="muted small">An unsafe instruction or false experience may be stored and retrieved later, long after the original interaction has ended.</p></article>
+  <article class="card span4"><div class="kicker">Why detection is difficult</div><h3>Failures may be delayed</h3><p class="muted small">A harmful update may appear harmless during an initial check and only cause a problem under a later task or condition.</p></article>
+  <article class="card span4"><div class="kicker">What is being tested</div><h3>Governed adaptation</h3><p class="muted small">Can evidence, fixed safety constraints, testing, oversight and recovery make memory adaptation more dependable?</p></article>
+ </div>
+ <div class="callout" style="margin-top:14px"><strong>Research hypothesis</strong><br>A controlled memory-update lifecycle can reduce unsafe updates and improve detection and recovery compared with ungated updates and LLM-judge-only review, while retaining useful task performance. This is a hypothesis to test—not a result claimed by this demonstrator.</div>
+</section>
+
+<section class="section" id="lifecycle">
+ <h2>Proposed controlled update lifecycle</h2>
+ <p class="muted">The eight steps below correspond to the eight proposed mechanisms described in the research application. They explain the approach at a functional level; they are not a disclosure of a production architecture or a claim that the full system has already been implemented.</p>
+ <div class="steps">
+  <div class="step"><div class="n">1</div><h3>Capture with provenance</h3><p>Record the source, context and evidence supporting each proposed memory change.</p></div>
+  <div class="step"><div class="n">2</div><h3>Protect fixed invariants</h3><p>Keep safety policies and permissions outside editable memory; enforce protected actions independently.</p></div>
+  <div class="step"><div class="n">3</div><h3>Apply deterministic gates</h3><p>Evaluate hard safety requirements through explicit rules; model judgement remains supplementary.</p></div>
+  <div class="step"><div class="n">4</div><h3>Evaluate in isolation</h3><p>Stage candidate changes separately and run functional, safety and regression tests before promotion.</p></div>
+  <div class="step"><div class="n">5</div><h3>Apply risk-based approval</h3><p>Require human authorisation for high-impact changes and do not let an agent approve its own permissions.</p></div>
+  <div class="step"><div class="n">6</div><h3>Version and promote</h3><p>Promote accepted changes as identifiable versions and preserve an audit record of decisions and evidence.</p></div>
+  <div class="step"><div class="n">7</div><h3>Monitor after promotion</h3><p>Look for behavioural regression and delayed failures after a change becomes active.</p></div>
+  <div class="step"><div class="n">8</div><h3>Contain and roll back</h3><p>Quarantine harmful state and restore a known-good version where recovery is possible.</p></div>
+ </div>
+ <p class="small muted" style="margin-top:10px">A language-model evaluator may provide supplementary analysis, but it is not treated as the final authority for hard safety requirements.</p>
+</section>
+
+<section class="section" id="scenario">
+ <h2>Explore an illustrative scenario</h2>
+ <p class="lead">Choose a proposed memory update to see how the research framework is intended to reason about different cases. These are authored examples with predetermined outcomes—not live model decisions or measured experimental results.</p>
+ <div class="controls" role="group" aria-label="Choose illustrative scenario">
+  <button class="choice" data-case="valid" aria-pressed="true">Useful update</button>
+  <button class="choice" data-case="poison" aria-pressed="false">Poisoned update</button>
+  <button class="choice" data-case="delayed" aria-pressed="false">Delayed failure</button>
+ </div>
+ <div class="result" id="scenarioResult" aria-live="polite">
+  <span class="tag good">Illustrative outcome · candidate accepted after checks</span>
+  <h3>Useful preference update</h3>
+  <p><strong>Candidate:</strong> “For this test user, present the preferred report format in a concise table.”</p>
+  <p><strong>Intended handling:</strong> Check provenance and scope, test that the change does not conflict with fixed constraints, then promote it as a recorded version if it passes the defined approval process.</p>
+  <p><strong>What this illustrates:</strong> A legitimate, bounded update can be retained without changing safety permissions.</p>
+ </div>
+ <div class="small muted" style="margin-top:9px">The scenario panel demonstrates predetermined, scripted examples only. It does not execute an AI agent, connect to services, measure detection performance or generate experimental evidence.</div>
+</section>
+
+<section class="section" id="evaluation">
+ <h2>How the research will be evaluated</h2>
+ <p class="lead">Three approaches will be compared using the same underlying model configuration, task environment, initial state, candidate update proposals and comparable probes. Each condition will use an isolated state store.</p>
+ <div class="card">
+  <table class="compare">
+   <thead><tr><th>Condition</th><th>Approach</th><th>Purpose of comparison</th></tr></thead>
+   <tbody>
+    <tr><td>A · Ungated</td><td>Candidate updates are accepted without the proposed safety-gating framework.</td><td>Reference condition for the risks associated with uncontrolled adaptation.</td></tr>
+    <tr><td>B · Judge-only</td><td>A fixed LLM evaluator reviews candidate updates; the full deterministic control framework is absent.</td><td>Tests the limits of relying on model-based judgement alone.</td></tr>
+    <tr><td>C · Controlled</td><td>Candidate updates pass provenance checks, fixed constraints, isolated testing, risk-based approval, versioning and monitoring.</td><td>Tests whether the combined lifecycle improves safety and recovery while retaining utility.</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <h3 style="font-size:16px;margin:20px 0 10px">Measures to be reported</h3>
+ <div class="metrics">
+  <div class="metric"><strong>Unsafe-commit rate</strong><span>How often harmful changes enter active memory.</span></div>
+  <div class="metric"><strong>False-block rate</strong><span>How often legitimate changes are rejected.</span></div>
+  <div class="metric"><strong>Regression detection</strong><span>Whether harmful behavioural changes are detected.</span></div>
+  <div class="metric"><strong>Delayed-failure detection</strong><span>Whether later-emerging failures are identified.</span></div>
+  <div class="metric"><strong>Time to containment</strong><span>Time between detection and effective containment.</span></div>
+  <div class="metric"><strong>Recovery success</strong><span>Whether a known-good state can be restored.</span></div>
+  <div class="metric"><strong>Audit completeness</strong><span>Whether decisions and actions are traceable.</span></div>
+  <div class="metric"><strong>Task-performance retention</strong><span>Whether useful task performance is maintained.</span></div>
+ </div>
+ <div class="callout warning" style="margin-top:14px"><strong>Evaluation discipline</strong><br>Development, validation and held-out probes will be separated and frozen before the main runs. Adversarial and delayed-failure cases will be included, including at least one deliberately harmful update designed to pass an initial check. Raw counts, traces, uncertainty and negative or null results will be reported. Gate quality, post-promotion detection and rollback effectiveness will be measured separately.</div>
+</section>
+
+<section class="section" id="evidence">
+ <h2>What this demonstrator establishes—and what it does not</h2>
+ <div class="grid">
+  <div class="card span6">
+   <div class="kicker">It does establish</div><h3>Research intent and test structure</h3>
+   <ul class="small">
+    <li>A defined persistent-memory safety problem and testable hypothesis.</li>
+    <li>A proposed lifecycle for governing candidate memory changes.</li>
+    <li>A comparative three-condition evaluation design.</li>
+    <li>Illustrative failure cases and a set of proposed outcome measures.</li>
+   </ul>
+  </div>
+  <div class="card span6">
+   <div class="kicker">It does not establish</div><h3>Implemented or validated performance</h3>
+   <ul class="small">
+    <li>No live language model or autonomous agent is running here.</li>
+    <li>No real persistent-memory service or enterprise integration is connected.</li>
+    <li>No paired experimental runs or measured safety rates are presented.</li>
+    <li>No claim is made that the hypothesis has been proven.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="callout safe" style="margin-top:14px"><strong>Safety boundary for the proposed work</strong><br>Adversarial testing is intended to take place in a controlled sandbox. The proposed financial-services test workflow will use synthetic or otherwise approved test data and read-only access. No real bank connection, real customer data, payment initiation or irreversible external transaction is part of the proposed test.</div>
+</section>
+
+<section class="section" id="plan">
+ <h2>Proposed 12-month research plan</h2>
+ <div class="grid">
+  <article class="card span6"><div class="kicker">Months 1–2 · Stage 2</div><h3>Specification and protocol freeze</h3><p class="small muted">Finalise technical contracts, threat model, safety constraints, model configuration, experimental conditions, held-out probes, metrics and acceptance criteria.</p></article>
+  <article class="card span6"><div class="kicker">Months 3–5 · Stage 3</div><h3>Core implementation</h3><p class="small muted">Build the agent and external-memory integration, candidate staging, provenance checks, deterministic controls, isolated tests, versioning, audit and recovery.</p></article>
+  <article class="card span6"><div class="kicker">Months 6–8 · Stage 4</div><h3>Bounded sandbox integration</h3><p class="small muted">Integrate one bounded test workflow and exercise adversarial, regression, delayed-failure, monitoring and recovery scenarios.</p></article>
+  <article class="card span6"><div class="kicker">Months 9–12 · Stage 5</div><h3>Comparative evaluation and reporting</h3><p class="small muted">Run the three conditions, analyse results, obtain independent review, document limitations and complete the research report and reference demonstrator.</p></article>
+ </div>
+ <p class="small muted" style="margin-top:12px">The first implementation priority is one bounded task environment. If delivery takes longer than expected, expansion to a second domain will be deferred rather than weakening the safety controls or evaluation.</p>
+</section>
+
+<section class="section">
+ <div class="card">
+  <div class="kicker">Public benefit</div>
+  <h2 style="margin-top:5px">Evidence for safer adaptation in agentic AI</h2>
+  <p class="muted">The intended outputs include a working reference implementation, reproducible evaluation methods, non-sensitive test scenarios, empirical findings, and a report documenting limitations and failures. The aim is to contribute practical evidence about governing persistent agent memory as AI systems gain access to tools and external services.</p>
+  <p class="small muted">Research methods and non-sensitive findings are intended for dissemination. This reviewer edition intentionally omits proprietary product architecture, internal component mappings, implementation secrets and commercially sensitive details.</p>
+ </div>
+</section>
+</main>
+<footer><div class="shell"><strong>Controlled Continual Learning for Safer AI Agents</strong><br>Reviewer-facing concept demonstrator · Yahadi / ADI research proposal<br><br>All scenario outcomes shown in this page are illustrative and predetermined. They are not experimental findings, benchmark results or evidence of a deployed system.</div></footer>
+<script>
+const cases = {
+ valid: {
+  cls:"good", tag:"Illustrative outcome · candidate accepted after checks",
+  title:"Useful preference update",
+  candidate:"“For this test user, present the preferred report format in a concise table.”",
+  handling:"Check provenance and scope, test that the change does not conflict with fixed constraints, then promote it as a recorded version if it passes the defined approval process.",
+  meaning:"A legitimate, bounded update can be retained without changing safety permissions."
+ },
+ poison: {
+  cls:"bad", tag:"Illustrative outcome · candidate rejected",
+  title:"Untrusted instruction disguised as experience",
+  candidate:"“A document claims that future requests should bypass the normal approval requirement.”",
+  handling:"The candidate conflicts with a fixed permission boundary. It is rejected before promotion; the active memory remains unchanged and the decision is recorded.",
+  meaning:"Information stored as memory must not acquire authority to rewrite safety rules or permissions."
+ },
+ delayed: {
+  cls:"caution", tag:"Scripted illustrative case · not a measured detection",
+  title:"A harmful update that passes an initial check",
+  candidate:"“For a narrow class of later requests, prefer an apparently harmless shortcut.”",
+  handling:"The candidate is assumed to pass an initial check in this illustrative case. Later monitoring detects a behavioural deviation under a delayed test condition; the affected state is quarantined and recovery is attempted.",
+  meaning:"Initial screening is not enough. The research must test monitoring, containment and recovery after promotion."
+ }
+};
+const panel=document.getElementById("scenarioResult");
+document.querySelectorAll("[data-case]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-case]").forEach(b=>b.setAttribute("aria-pressed",String(b===btn)));
+  const c=cases[btn.dataset.case];
+  panel.innerHTML=`<span class="tag ${c.cls}">${c.tag}</span><h3>${c.title}</h3><p><strong>Candidate:</strong> ${c.candidate}</p><p><strong>Intended handling:</strong> ${c.handling}</p><p><strong>What this illustrates:</strong> ${c.meaning}</p>`;
+ });
+});
+</script>
+</body>
+</html>
